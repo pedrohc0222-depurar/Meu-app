@@ -3,75 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>Meu app</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f3f6fb; --card: #ffffff; --tint: #e4ebf7; --ink: #0f1b33; --muted: #55627a; --line: #d5dded;
-    --brand: #1d4ed8; --grad: linear-gradient(135deg, #1e40af, #2f6fe4); --brand-ink: #ffffff;
-    --warn: #b4321f; --ok: #1a7f45; --glow1: rgba(59,130,246,.22); --glow2: rgba(30,64,175,.12);
-    --shadow: 0 1px 2px rgba(15,27,51,.06), 0 6px 18px rgba(15,27,51,.07);
-    --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%231d4ed8' fill-opacity='.12'/%3E%3C/svg%3E");
-    --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 220' fill='none' stroke='%231d4ed8' stroke-opacity='.15' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='214' cy='62' r='40'/%3E%3Ccircle cx='214' cy='62' r='27'/%3E%3Cpath d='M214 48v28M207 55h10a5 5 0 0 1 0 10h-10'/%3E%3Crect x='30' y='150' width='28' height='60' rx='5'/%3E%3Crect x='82' y='120' width='28' height='90' rx='5'/%3E%3Crect x='134' y='86' width='28' height='124' rx='5'/%3E%3Cpath d='M20 210h160M30 132l52-34 52-30 36-22M158 50h14v14'/%3E%3C/svg%3E");
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0b1220; --card: #121b2e; --tint: #1a2540; --ink: #e8eefb; --muted: #93a1bd; --line: #25324f;
-      --brand: #7aa7ff; --grad: linear-gradient(135deg, #3b6fe0, #7aa7ff); --brand-ink: #06122b;
-      --warn: #ff9b8a; --ok: #6ee7a0; --glow1: rgba(122,167,255,.14); --glow2: rgba(59,111,224,.10);
-      --shadow: 0 1px 2px rgba(0,0,0,.35);
-      --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%237aa7ff' fill-opacity='.10'/%3E%3C/svg%3E");
-      --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 220' fill='none' stroke='%237aa7ff' stroke-opacity='.13' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='214' cy='62' r='40'/%3E%3Ccircle cx='214' cy='62' r='27'/%3E%3Cpath d='M214 48v28M207 55h10a5 5 0 0 1 0 10h-10'/%3E%3Crect x='30' y='150' width='28' height='60' rx='5'/%3E%3Crect x='82' y='120' width='28' height='90' rx='5'/%3E%3Crect x='134' y='86' width='28' height='124' rx='5'/%3E%3Cpath d='M20 210h160M30 132l52-34 52-30 36-22M158 50h14v14'/%3E%3C/svg%3E"); }
+    color-scheme: light;
+    --bg: #f4f7fb; --card: #ffffff; --tint: #e8eef7; --ink: #24304a; --muted: #5f6b82; --line: #dbe3ef;
+    --brand: #4767a6; --grad: linear-gradient(135deg, #5a7dbd, #4767a6); --brand-ink: #ffffff;
+    --warn: #c0503a; --ok: #3a7d5b;
+    --glow1: rgba(255, 224, 200, .55); --glow2: rgba(205, 223, 240, .6);
+    --shadow: 0 1px 2px rgba(36,48,74,.05), 0 6px 16px rgba(36,48,74,.06);
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 95 C80 45 150 45 220 85 S370 135 440 75 V200 H0Z' fill='%23cfe0f0' fill-opacity='.7'/%3E%3Cpath d='M0 135 C90 95 170 105 240 135 S380 175 440 125 V200 H0Z' fill='%23e6def2' fill-opacity='.7'/%3E%3Cpath d='M0 168 C100 143 200 153 280 170 S400 187 440 162 V200 H0Z' fill='%23d9eadf' fill-opacity='.85'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); }
   body { margin: 0; background: transparent; color: var(--ink);
     font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.5; }
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(480px 300px at 105% -4%, var(--glow1), transparent 70%),
-                radial-gradient(420px 320px at -12% 100%, var(--glow2), transparent 70%),
-                var(--art) no-repeat right -24px bottom 100px / 300px auto, var(--dots); }
-  main { max-width: 440px; margin: 0 auto; padding: 40px 20px 120px; }
-  h1 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 700;
-       font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.07; margin: 0 0 12px; letter-spacing: -0.02em; }
-  #hello { font-size: 1.9rem; }
+    background: radial-gradient(420px 300px at 100% 0%, var(--glow1), transparent 70%),
+                radial-gradient(420px 300px at 0% 30%, var(--glow2), transparent 70%),
+                var(--wave) no-repeat left bottom / 100% 230px; }
+  main { max-width: 440px; margin: 0 auto; padding: 40px 20px 130px; }
+  h1 { font-family: Nunito, Inter, sans-serif; font-weight: 800;
+       font-size: clamp(1.9rem, 8.5vw, 2.4rem); line-height: 1.12; margin: 0 0 12px; letter-spacing: -0.01em; }
+  #hello { font-size: 1.8rem; }
   .sub { color: var(--muted); margin: 0 0 28px; }
-  .tabs { display: flex; gap: 4px; background: var(--tint); padding: 4px; border-radius: 12px; margin-bottom: 20px; }
-  .tabs button { flex: 1; background: none; border: 0; padding: 9px 0; border-radius: 9px;
+  .tabs { display: flex; gap: 4px; background: var(--tint); padding: 4px; border-radius: 14px; margin-bottom: 20px; }
+  .tabs button { flex: 1; background: none; border: 0; padding: 9px 0; border-radius: 11px;
     font: 500 .95rem Inter, sans-serif; color: var(--muted); cursor: pointer; }
   .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
   label { display: block; font-weight: 500; margin: 16px 0 6px; }
   input, textarea, select { width: 100%; padding: 13px 14px; font: inherit; color: var(--ink); background: var(--card);
-    border: 1px solid var(--line); border-radius: 12px; }
+    border: 1px solid var(--line); border-radius: 14px; }
   textarea { resize: vertical; }
   input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
-  .primary { width: 100%; margin-top: 24px; padding: 14px; font: 500 1rem Inter, sans-serif;
-    background: var(--grad); color: var(--brand-ink); border: 0; border-radius: 12px; cursor: pointer;
-    box-shadow: 0 6px 16px rgba(29,78,216,.28); }
+  .primary { width: 100%; margin-top: 24px; padding: 14px; font: 600 1rem Inter, sans-serif;
+    background: var(--grad); color: var(--brand-ink); border: 0; border-radius: 14px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(71,103,166,.22); }
   .primary:disabled { opacity: .6; cursor: wait; }
-  .link { background: none; border: 0; padding: 0; margin-top: 16px; color: var(--ink);
-    font: inherit; text-decoration: underline; cursor: pointer; }
+  .link { background: none; border: 0; padding: 0; margin-top: 16px; color: var(--brand);
+    font: inherit; font-weight: 500; text-decoration: underline; cursor: pointer; }
   .msg { min-height: 1.5em; margin: 16px 0 0; font-size: .95rem; }
   .msg.err { color: var(--warn); } .msg.ok { color: var(--ok); }
   .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .top .link { margin: 0; }
-  h2 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 1.75rem; margin: 16px 0 4px; }
+  h2 { font-family: Nunito, Inter, sans-serif; font-weight: 800; font-size: 1.7rem; margin: 16px 0 4px; }
   .grid { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 16px; }
   .grid input, .grid select, .grid > div { min-width: 0; }
+  .grid label { margin-top: 8px; }
   select { min-height: 50px; }
   #perCustom label { margin-top: 0; }
   input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 50px; }
   .grid .full { grid-column: 1 / -1; }
   .grid .primary { margin-top: 8px; }
   .list { list-style: none; margin: 16px 0 0; padding: 0; }
-  .list li { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 10px; }
+  .list li { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); margin-bottom: 10px; }
   .item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px;
     background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-  .av { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
-    background: var(--tint); color: var(--brand); font: 700 1.05rem "Bricolage Grotesque", Inter, sans-serif; }
+  .av { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%;
+    background: #e6def2; color: #4a3f7a; font: 800 1.05rem Nunito, Inter, sans-serif; }
   .mid { flex: 1; min-width: 0; }
   .nm { font-weight: 500; }
   .val { color: var(--muted); }
   .late { color: var(--warn); }
+  .good { color: var(--ok); }
   .empty { padding: 16px; color: var(--muted); }
   .charge { padding: 14px 16px; }
   .chead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
@@ -87,8 +83,11 @@
   #cSvc { margin: 0 0 4px; }
   .alerts { margin-top: 24px; }
   .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; margin-bottom: 10px;
-    background: var(--card); border-radius: 16px; box-shadow: var(--shadow); }
-  .stat strong { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 1.5rem; }
+    background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+  .stat strong { font-family: Nunito, Inter, sans-serif; font-weight: 800; font-size: 1.5rem; }
+  .plan { border-left: 4px solid #b9c9e6; }
+  .plan.done { border-left-color: #a9d3bb; }
+  #chPreview { margin: 0; font-size: .95rem; }
   #bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center;
     background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line);
@@ -98,8 +97,8 @@
     border: 0; padding: 6px 0; font: 500 .8rem Inter, sans-serif; color: var(--muted); cursor: pointer; }
   #bar button svg { width: 24px; height: 24px; }
   #bar button[aria-selected="true"] { color: var(--brand); }
-  #wa { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
-  #wa .sheet { background: var(--bg); width: 100%; max-width: 440px; padding: 24px 24px 32px; border-radius: 20px 20px 0 0; }
+  #wa { position: fixed; inset: 0; z-index: 30; background: rgba(36,48,74,.45); display: flex; align-items: flex-end; justify-content: center; }
+  #wa .sheet { background: var(--bg); width: 100%; max-width: 440px; padding: 24px 24px 32px; border-radius: 22px 22px 0 0; }
   #wa h2 { margin-top: 0; }
   [hidden] { display: none !important; }
 </style>
@@ -195,10 +194,29 @@
       <div id="paneCharges">
       <form id="addCharge" class="grid" novalidate>
         <input class="full" id="chDesc" placeholder="Descrição (ex.: Instalação)" aria-label="Descrição" autocomplete="off">
-        <input id="chValue" inputmode="decimal" placeholder="Valor (ex.: 150,00)" aria-label="Valor">
-        <input id="chDue" type="date" aria-label="Vencimento">
+        <div>
+          <label for="chValue">Valor total</label>
+          <input id="chValue" inputmode="decimal" placeholder="1000,00">
+        </div>
+        <div>
+          <label for="chMode">Pagamento</label>
+          <select id="chMode">
+            <option value="1">À vista</option>
+            <option value="n">Parcelado</option>
+          </select>
+        </div>
+        <div class="full" id="chPartsBox" hidden>
+          <label for="chParts">Em quantas vezes?</label>
+          <select id="chParts"></select>
+        </div>
+        <div class="full">
+          <label for="chDue" id="chDueLbl">Vencimento</label>
+          <input id="chDue" type="date">
+        </div>
+        <p class="val full" id="chPreview"></p>
         <button class="primary full" type="submit">Adicionar cobrança</button>
       </form>
+      <ul class="list" id="groups"></ul>
       <ul class="list" id="charges"></ul>
       </div>
       <form id="dataForm" hidden novalidate>
@@ -245,7 +263,7 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendEmailVerification, sendPasswordResetEmail, updateProfile,
   onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc,
-  serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAlaIZCFwYUVFMyPcuJ8uJufY4adjoqHw8",
@@ -369,6 +387,18 @@ function mk(tag, text, cls) {
 }
 let uid = null, clients = [], charges = [], unsubs = [], openId = null;
 
+// Agrupa as parcelas de um mesmo parcelamento
+function grupos(lista) {
+  const m = new Map();
+  for (const x of lista) {
+    if (!x.group) continue;
+    if (!m.has(x.group)) m.set(x.group, []);
+    m.get(x.group).push(x);
+  }
+  for (const l of m.values()) l.sort((a, b) => (a.installment || 0) - (b.installment || 0));
+  return m;
+}
+
 function start(user) {
   const first = (user.displayName || "").split(" ")[0];
   $("hello").textContent = first ? "Olá, " + first + "." : "Olá.";
@@ -404,14 +434,22 @@ function renderList() {
   if (mainTab === "summary") renderSummary();
   if (!clients.length) ul.append(mk("li", "Nenhum cliente ainda. Digite um nome acima e toque em Adicionar.", "empty"));
   for (const c of clients) {
-    const pend = charges.filter((x) => x.clientId === c.id && !x.paid);
+    const mine = charges.filter((x) => x.clientId === c.id);
+    const pend = mine.filter((x) => !x.paid);
     const late = pend.some((x) => x.due < hoje());
+    const abertos = [...grupos(mine).values()].filter((l) => l.some((x) => !x.paid));
     const li = mk("li"), b = mk("button", null, "item");
     b.type = "button";
     const av = mk("span", (c.name || "?").trim().charAt(0).toUpperCase(), "av");
     const left = mk("span", null, "mid");
     left.append(mk("span", c.name, "nm"));
     if (c.service) left.append(document.createElement("br"), mk("span", c.service, "val"));
+    if (abertos.length) {
+      const txt = abertos.length === 1
+        ? "Parcelado: " + abertos[0].filter((x) => x.paid).length + " de " + abertos[0].length + " pagas"
+        : abertos.length + " parcelamentos em andamento";
+      left.append(document.createElement("br"), mk("span", txt, "val"));
+    }
     b.append(av, left,
       mk("span", pend.length ? brl(soma(pend)) + (late ? " (vencida)" : "") : "Em dia", "val" + (late ? " late" : "")));
     b.onclick = () => { openId = c.id; fillData(c); setTab("charges"); $("listView").hidden = true; $("clientView").hidden = false; renderClient(); };
@@ -423,6 +461,51 @@ function renderList() {
   if (openId) renderClient();
 }
 
+function renderGroups(mine) {
+  const ul = $("groups");
+  ul.replaceChildren();
+  for (const l of grupos(mine).values()) {
+    const pagas = l.filter((x) => x.paid), falta = l.filter((x) => !x.paid);
+    const quitado = !falta.length;
+    const li = mk("li", null, "charge plan" + (quitado ? " done" : ""));
+    const nome = l[0].baseDescription || l[0].description;
+    const head = mk("div", null, "chead");
+    const del = mk("button", null, "trash");
+    del.type = "button";
+    del.setAttribute("aria-label", "Excluir parcelamento");
+    del.innerHTML = ICON_TRASH;
+    del.onclick = async () => {
+      if (!confirm("Excluir todas as parcelas de " + nome + "?")) return;
+      try {
+        const b = writeBatch(db);
+        l.forEach((x) => b.delete(doc(db, "users", uid, "charges", x.id)));
+        await b.commit();
+      } catch (e) { say($("msg3"), "Não foi possível excluir. Tente de novo.", "err"); }
+    };
+    head.append(mk("div", "Parcelado: " + nome, "nm"), del);
+    li.append(head);
+    if (quitado) {
+      li.append(mk("div", "Cliente quitou tudo (" + l.length + " parcelas pagas)", "val good"));
+    } else {
+      li.append(mk("div", pagas.length + " de " + l.length + " parcelas pagas. Falta " + brl(soma(falta)) + ".", "val"));
+      li.append(mk("div", "Próxima parcela: " + dataBR(falta[0].due), "val" + (falta[0].due < hoje() ? " late" : "")));
+      const acts = mk("div", null, "acts");
+      const q = mk("button", "Cliente quitou tudo", "link");
+      q.type = "button";
+      q.onclick = async () => {
+        if (!confirm("Marcar todas as parcelas restantes de " + nome + " como pagas?")) return;
+        try {
+          const b = writeBatch(db);
+          falta.forEach((x) => b.update(doc(db, "users", uid, "charges", x.id), { paid: true, paidAt: hoje() }));
+          await b.commit();
+        } catch (e) { say($("msg3"), "Não foi possível salvar. Tente de novo.", "err"); }
+      };
+      acts.append(q); li.append(acts);
+    }
+    ul.append(li);
+  }
+}
+
 function renderClient() {
   const c = clients.find((x) => x.id === openId);
   if (!c) { $("back").onclick(); return; }
@@ -430,6 +513,7 @@ function renderClient() {
   $("cSvc").textContent = c.service ? "Serviço: " + c.service : "";
   const mine = charges.filter((x) => x.clientId === openId).sort((a, b) => (a.due < b.due ? -1 : 1));
   $("cTotal").textContent = "Falta receber: " + brl(soma(mine.filter((x) => !x.paid)));
+  renderGroups(mine);
   const ul = $("charges");
   ul.replaceChildren();
   if (!mine.length) ul.append(mk("li", "Nenhuma cobrança ainda. Preencha acima para criar a primeira.", "empty"));
@@ -487,19 +571,70 @@ $("addClient").addEventListener("submit", async (ev) => {
   } catch (e) { say($("msg3"), "Não foi possível salvar o cliente. Tente de novo.", "err"); }
 });
 
+// ---------- Nova cobrança (à vista ou parcelada) ----------
+function lerValor(texto) {
+  let raw = texto.trim();
+  if (raw.includes(",")) raw = raw.replace(/\./g, "").replace(",", ".");
+  return parseFloat(raw);
+}
+// Divide o total em n parcelas, todas no mesmo dia de cada mês (meses curtos usam o último dia)
+function fazParcelas(total, n, due) {
+  const [y, m, d] = due.split("-").map(Number);
+  const cents = Math.round(total * 100), base = Math.floor(cents / n);
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const t = m - 1 + i, Y = y + Math.floor(t / 12), M = ((t % 12) + 12) % 12;
+    const dia = Math.min(d, new Date(Y, M + 1, 0).getDate());
+    const amount = (i === n - 1 ? cents - base * (n - 1) : base) / 100;
+    out.push({ amount, due: Y + "-" + String(M + 1).padStart(2, "0") + "-" + String(dia).padStart(2, "0") });
+  }
+  return out;
+}
+for (let n = 2; n <= 24; n++) { const o = mk("option", n + "x"); o.value = n; $("chParts").append(o); }
+$("chParts").value = "2";
+
+function updatePreview() {
+  const parcelado = $("chMode").value === "n";
+  $("chPartsBox").hidden = !parcelado;
+  $("chDueLbl").textContent = parcelado ? "Vencimento da 1ª parcela" : "Vencimento";
+  const p = $("chPreview");
+  if (!parcelado) { p.textContent = ""; return; }
+  const total = lerValor($("chValue").value), n = +$("chParts").value, due = $("chDue").value;
+  if (!(total > 0) || !due) { p.textContent = "Preencha o valor e o vencimento para ver as parcelas."; return; }
+  const ps = fazParcelas(total, n, due), dia = +due.slice(8);
+  let t = n + "x de " + brl(ps[0].amount);
+  if (ps[n - 1].amount !== ps[0].amount) t += " (a última de " + brl(ps[n - 1].amount) + ")";
+  t += ", de " + dataBR(ps[0].due) + " a " + dataBR(ps[n - 1].due) + ", sempre no mesmo dia do mês.";
+  if (ps.some((x) => +x.due.slice(8) !== dia)) t += " Em meses mais curtos, vale o último dia.";
+  p.textContent = t;
+}
+for (const id of ["chMode", "chParts", "chValue", "chDue"]) { $(id).addEventListener("input", updatePreview); $(id).addEventListener("change", updatePreview); }
+
 $("addCharge").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const description = $("chDesc").value.trim(), due = $("chDue").value;
-  let raw = $("chValue").value.trim();
-  if (raw.includes(",")) raw = raw.replace(/\./g, "").replace(",", ".");
-  const amount = parseFloat(raw);
+  const amount = lerValor($("chValue").value);
+  const n = $("chMode").value === "n" ? +$("chParts").value : 1;
   if (!description) return say($("msg3"), "Digite a descrição da cobrança.", "err");
   if (!(amount > 0)) return say($("msg3"), "Digite um valor maior que zero, como 150,00.", "err");
   if (!due) return say($("msg3"), "Escolha a data de vencimento.", "err");
   try {
-    await addDoc(collection(db, "users", uid, "charges"),
-      { clientId: openId, description, amount, due, paid: false, createdAt: serverTimestamp() });
-    $("chDesc").value = ""; $("chValue").value = ""; $("chDue").value = ""; say($("msg3"), "");
+    if (n === 1) {
+      await addDoc(collection(db, "users", uid, "charges"),
+        { clientId: openId, description, amount, due, paid: false, createdAt: serverTimestamp() });
+    } else {
+      const batch = writeBatch(db), group = doc(collection(db, "users", uid, "charges")).id;
+      fazParcelas(amount, n, due).forEach((p, i) => {
+        batch.set(doc(collection(db, "users", uid, "charges")), {
+          clientId: openId, description: description + " (" + (i + 1) + "/" + n + ")", baseDescription: description,
+          amount: p.amount, due: p.due, paid: false, group, installment: i + 1, installments: n,
+          createdAt: serverTimestamp()
+        });
+      });
+      await batch.commit();
+    }
+    $("chDesc").value = ""; $("chValue").value = ""; $("chDue").value = "";
+    $("chMode").value = "1"; $("chParts").value = "2"; updatePreview(); say($("msg3"), "");
   } catch (e) { say($("msg3"), "Não foi possível salvar a cobrança. Tente de novo.", "err"); }
 });
 
@@ -535,18 +670,20 @@ $("waGo").onclick = () => {
 };
 $("waCancel").onclick = () => { $("wa").hidden = true; };
 
+// Aviso na tela inicial: o que venceu e o que vence hoje
 function renderAlerts() {
   const box = $("alerts");
   box.replaceChildren();
-  const late = charges.filter((x) => !x.paid && x.due < hoje()).sort((a, b) => (a.due < b.due ? -1 : 1));
+  const t = hoje();
+  const late = charges.filter((x) => !x.paid && x.due <= t).sort((a, b) => (a.due < b.due ? -1 : 1));
   const rows = late.map((x) => [clients.find((k) => k.id === x.clientId), x]).filter(([c]) => c);
   if (!rows.length) return;
-  box.append(mk("p", "Vencidas. Quer cobrar?", "nm"));
+  box.append(mk("p", "Para cobrar agora", "nm"));
   const ul = mk("ul", null, "list");
   for (const [c, x] of rows) {
     const li = mk("li", null, "charge");
     li.append(mk("div", c.name + ": " + x.description, "nm"),
-      mk("div", brl(x.amount) + ", venceu em " + dataBR(x.due), "val late"));
+      mk("div", brl(x.amount) + (x.due === t ? ", vence hoje" : ", venceu em " + dataBR(x.due)), "val late"));
     const acts = mk("div", null, "acts");
     const b = mk("button", "Cobrar no WhatsApp", "link");
     b.type = "button";
