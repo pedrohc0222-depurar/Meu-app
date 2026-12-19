@@ -79,6 +79,9 @@
     border-radius: 12px; background: var(--tint); color: var(--warn); cursor: pointer; margin: -4px -4px 0 0; }
   .trash svg { width: 20px; height: 20px; }
   #delClient { margin: 14px 0 0; }
+  .crow { display: flex; align-items: center; }
+  .crow .item { flex: 1; min-width: 0; }
+  .crow .trash { margin: 0 12px 0 0; }
   .acts { display: flex; flex-wrap: wrap; gap: 0 20px; }
   .acts .link { margin-top: 8px; }
   #cSvc { margin: 0 0 4px; }
@@ -141,7 +144,7 @@
       <div class="alerts" id="alerts"></div>
       <form id="addClient" class="grid" novalidate>
         <input class="full" id="cName" placeholder="Nome do cliente" aria-label="Nome do cliente" autocomplete="off">
-        <input class="full" id="cPhone" type="tel" inputmode="tel" placeholder="WhatsApp com DDD (ex.: 11 91234-5678)" aria-label="WhatsApp do cliente" autocomplete="off">
+        <input class="full" id="cPhone" type="tel" inputmode="tel" placeholder="WhatsApp com DDD" aria-label="WhatsApp do cliente" autocomplete="off">
         <input class="full" id="cService" placeholder="Serviço prestado (ex.: Pintura da sala)" aria-label="Serviço prestado" autocomplete="off">
         <button class="primary full" type="submit">Adicionar cliente</button>
       </form>
@@ -412,7 +415,10 @@ function renderList() {
     b.append(av, left,
       mk("span", pend.length ? brl(soma(pend)) + (late ? " (vencida)" : "") : "Em dia", "val" + (late ? " late" : "")));
     b.onclick = () => { openId = c.id; fillData(c); setTab("charges"); $("listView").hidden = true; $("clientView").hidden = false; renderClient(); };
-    li.append(b); ul.append(li);
+    const tr = mk("button", null, "trash");
+    tr.type = "button"; tr.setAttribute("aria-label", "Excluir " + c.name); tr.innerHTML = ICON_TRASH;
+    tr.onclick = () => removeClient(c);
+    li.className = "crow"; li.append(b, tr); ul.append(li);
   }
   if (openId) renderClient();
 }
@@ -459,18 +465,17 @@ function renderClient() {
 }
 $("back").onclick = () => { openId = null; $("clientView").hidden = true; $("listView").hidden = false; };
 $("delClient").innerHTML = ICON_TRASH;
-$("delClient").onclick = async () => {
-  const c = clients.find((x) => x.id === openId);
-  if (!c || !confirm("Excluir " + c.name + " e todas as cobranças dele?")) return;
-  const id = openId;
+async function removeClient(c) {
+  if (!confirm("Excluir " + c.name + " e todas as cobranças dele?")) return;
   try {
-    await Promise.all(charges.filter((x) => x.clientId === id)
+    await Promise.all(charges.filter((x) => x.clientId === c.id)
       .map((x) => deleteDoc(doc(db, "users", uid, "charges", x.id))));
-    await deleteDoc(doc(db, "users", uid, "clients", id));
-    $("back").onclick();
+    await deleteDoc(doc(db, "users", uid, "clients", c.id));
+    if (openId === c.id) $("back").onclick();
     say($("msg3"), "Cliente excluído.", "ok");
   } catch (e) { say($("msg3"), "Não foi possível excluir. Tente de novo.", "err"); }
-};
+}
+$("delClient").onclick = () => { const c = clients.find((x) => x.id === openId); if (c) removeClient(c); };
 
 $("addClient").addEventListener("submit", async (ev) => {
   ev.preventDefault();
