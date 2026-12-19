@@ -37,17 +37,22 @@
   input, textarea, select { width: 100%; padding: 13px 14px; font: inherit; color: var(--ink); background: var(--card);
     border: 1px solid var(--line); border-radius: 14px; }
   textarea { resize: vertical; }
-  input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
   .primary { width: 100%; margin-top: 24px; padding: 14px; font: 600 1rem Inter, sans-serif;
     background: var(--grad); color: var(--brand-ink); border: 0; border-radius: 14px; cursor: pointer;
     box-shadow: 0 4px 12px rgba(71,103,166,.22); }
+  .primary.danger { background: var(--warn); box-shadow: none; }
   .primary:disabled { opacity: .6; cursor: wait; }
   .link { background: none; border: 0; padding: 0; margin-top: 16px; color: var(--brand);
     font: inherit; font-weight: 500; text-decoration: underline; cursor: pointer; }
   .msg { min-height: 1.5em; margin: 16px 0 0; font-size: .95rem; }
   .msg.err { color: var(--warn); } .msg.ok { color: var(--ok); }
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .top .link { margin: 0; }
+  .topr { display: flex; align-items: center; gap: 14px; }
+  .topav { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; padding: 0; overflow: hidden;
+    background: var(--tint); cursor: pointer; }
+  .topav img, .bigav img { width: 100%; height: 100%; object-fit: cover; display: block; }
   h2 { font-family: Nunito, Inter, sans-serif; font-weight: 800; font-size: 1.7rem; margin: 16px 0 4px; }
   .grid { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 16px; }
   .grid input, .grid select, .grid > div { min-width: 0; }
@@ -82,12 +87,22 @@
   .acts .link { margin-top: 8px; }
   #cSvc { margin: 0 0 4px; }
   .alerts { margin-top: 24px; }
+  .alerts > p { margin: 16px 0 0; }
   .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; margin-bottom: 10px;
     background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
   .stat strong { font-family: Nunito, Inter, sans-serif; font-weight: 800; font-size: 1.5rem; }
   .plan { border-left: 4px solid #b9c9e6; }
   .plan.done { border-left-color: #a9d3bb; }
   #chPreview { margin: 0; font-size: .95rem; }
+  .profhead { display: flex; align-items: center; gap: 16px; margin: 8px 0 0; }
+  .bigav { flex: none; width: 76px; height: 76px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+    background: #e6def2; color: #4a3f7a; font: 800 2rem Nunito, Inter, sans-serif; }
+  #pfName { font-family: Nunito, Inter, sans-serif; font-weight: 800; font-size: 1.4rem; line-height: 1.2; word-break: break-word; }
+  #pfMail { word-break: break-all; }
+  details.panel { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 4px 16px; margin-top: 12px; }
+  details.panel > summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details.panel form { padding-bottom: 16px; }
+  details.panel p.val { margin: 8px 0 0; font-size: .95rem; }
   #bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center;
     background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line);
@@ -137,7 +152,13 @@
   <!-- Tela inicial: clientes -->
   <section id="vHome" hidden>
     <div id="listView">
-      <div class="top"><h1 id="hello">Olá.</h1><button class="link" id="out2" type="button">Sair</button></div>
+      <div class="top">
+        <h1 id="hello">Olá.</h1>
+        <div class="topr">
+          <button class="topav" id="topAv" type="button" aria-label="Abrir meu perfil" hidden></button>
+          <button class="link" id="out2" type="button">Sair</button>
+        </div>
+      </div>
       <div id="pClients">
       <p class="sub" id="totalLine"></p>
       <div class="alerts" id="alerts"></div>
@@ -171,14 +192,85 @@
         <div id="stats"></div>
         <ul class="list" id="byClient"></ul>
       </div>
-      <!-- Ajustes -->
-      <div id="pSettings" hidden>
-        <form id="setForm" novalidate>
-          <label for="pix">Sua chave Pix</label>
-          <input id="pix" placeholder="CPF, email, telefone ou chave aleatória" autocomplete="off">
-          <p class="val">Ela vai junto na mensagem de cobrança.</p>
-          <button class="primary" type="submit">Salvar</button>
-        </form>
+      <!-- Perfil e configurações -->
+      <div id="pProfile" hidden>
+        <div class="profhead">
+          <div class="bigav" id="pfAv"></div>
+          <div>
+            <div id="pfName"></div>
+            <div class="val" id="pfMail"></div>
+          </div>
+        </div>
+        <div class="acts">
+          <button class="link" id="pfPhotoBtn" type="button">Trocar foto</button>
+          <button class="link" id="pfPhotoDel" type="button">Remover foto</button>
+        </div>
+        <input type="file" id="pfFile" accept="image/*" hidden>
+        <p class="msg" id="msgPhoto" role="status"></p>
+
+        <details class="panel" open>
+          <summary>Seus dados</summary>
+          <form id="dataProfile" novalidate>
+            <label for="pfNameIn">Seu nome</label>
+            <input id="pfNameIn" autocomplete="name">
+            <label for="pfBiz">Nome do seu negócio (opcional)</label>
+            <input id="pfBiz" placeholder="Ex.: Pinturas Silva" autocomplete="organization">
+            <p class="val">Aparece no final da mensagem de cobrança.</p>
+            <label for="pix">Sua chave Pix</label>
+            <input id="pix" placeholder="CPF, email, telefone ou chave aleatória" autocomplete="off">
+            <p class="val">Ela vai junto na mensagem de cobrança.</p>
+            <label for="pfWarn">Avisar antes do vencimento</label>
+            <select id="pfWarn">
+              <option value="3">3 dias antes</option>
+              <option value="5">5 dias antes</option>
+              <option value="7">1 semana antes</option>
+              <option value="10">10 dias antes</option>
+              <option value="15">15 dias antes</option>
+            </select>
+            <button class="primary" type="submit">Salvar</button>
+            <p class="msg" id="msgData" role="status"></p>
+          </form>
+        </details>
+
+        <details class="panel">
+          <summary>Trocar e-mail</summary>
+          <form id="mailForm" novalidate>
+            <label for="newMail">Novo e-mail</label>
+            <input id="newMail" type="email" inputmode="email" autocomplete="email">
+            <label for="mailPass">Sua senha atual</label>
+            <input id="mailPass" type="password" autocomplete="current-password">
+            <p class="val">Vamos enviar um link para o novo e-mail. Só depois que você tocar nele o e-mail muda.</p>
+            <button class="primary" type="submit">Enviar link de confirmação</button>
+            <p class="msg" id="msgMail" role="status"></p>
+          </form>
+        </details>
+
+        <details class="panel">
+          <summary>Trocar senha</summary>
+          <form id="passForm" novalidate>
+            <label for="oldPass">Senha atual</label>
+            <input id="oldPass" type="password" autocomplete="current-password">
+            <label for="newPass">Nova senha</label>
+            <input id="newPass" type="password" autocomplete="new-password">
+            <label for="newPass2">Repita a nova senha</label>
+            <input id="newPass2" type="password" autocomplete="new-password">
+            <button class="primary" type="submit">Trocar senha</button>
+            <p class="msg" id="msgPass" role="status"></p>
+          </form>
+        </details>
+
+        <details class="panel">
+          <summary>Excluir minha conta</summary>
+          <form id="delForm" novalidate>
+            <p class="val late">Isso apaga sua conta, todos os clientes e todas as cobranças. Não dá para desfazer.</p>
+            <label for="delPass">Sua senha atual</label>
+            <input id="delPass" type="password" autocomplete="current-password">
+            <button class="primary danger" type="submit">Excluir conta e tudo</button>
+            <p class="msg" id="msgDel" role="status"></p>
+          </form>
+        </details>
+
+        <button class="primary" id="pfOut" type="button">Sair da conta</button>
       </div>
     </div>
     <!-- Pasta do cliente: cobranças -->
@@ -253,7 +345,7 @@
   <div class="set" id="navHome" role="tablist" hidden>
     <button id="mtClients" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/></svg>Clientes</button>
     <button id="mtSummary" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Resumo</button>
-    <button id="mtSettings" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ajustes</button>
+    <button id="mtProfile" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Perfil</button>
   </div>
 </nav>
 
@@ -261,6 +353,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendEmailVerification, sendPasswordResetEmail, updateProfile,
+  reauthenticateWithCredential, EmailAuthProvider, updatePassword, verifyBeforeUpdateEmail, deleteUser,
   onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc,
   writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -280,6 +373,7 @@ auth.languageCode = "pt-BR";
 
 const $ = (id) => document.getElementById(id);
 let mode = "login";
+let cfg = {}; // configurações do perfil (pix, foto, negócio, aviso)
 
 function show(view) {
   for (const v of ["vAuth", "vVerify", "vHome"]) $(v).hidden = (v !== view);
@@ -298,9 +392,13 @@ const erros = {
   "auth/user-not-found": "Não achamos uma conta com esse email.",
   "auth/wrong-password": "Email ou senha incorretos.",
   "auth/too-many-requests": "Muitas tentativas. Espere alguns minutos e tente de novo.",
-  "auth/network-request-failed": "Sem conexão. Confira sua internet e tente de novo."
+  "auth/network-request-failed": "Sem conexão. Confira sua internet e tente de novo.",
+  "auth/requires-recent-login": "Por segurança, saia da conta, entre de novo e tente outra vez.",
+  "auth/operation-not-allowed": "Não foi possível trocar o email agora. Tente mais tarde."
 };
 const erro = (e) => erros[e.code] || "Algo deu errado. Tente de novo.";
+const erroSenha = (e) => (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password")
+  ? "A senha atual está incorreta." : erro(e);
 
 function setMode(m) {
   mode = m;
@@ -358,7 +456,7 @@ $("confirmed").onclick = async () => {
   if (auth.currentUser && !auth.currentUser.emailVerified)
     say($("msg2"), "Ainda não apareceu a confirmação. Toque no link do email primeiro.", "err");
 };
-$("out1").onclick = $("out2").onclick = () => signOut(auth);
+$("out1").onclick = $("out2").onclick = $("pfOut").onclick = () => signOut(auth);
 
 function render(user) {
   if (!user) { stop(); show("vAuth"); return; }
@@ -371,6 +469,7 @@ function render(user) {
   $("hello").textContent = first ? "Olá, " + first + "." : "Tudo certo.";
   start(user);
   show("vHome");
+  renderProfileHeader();
 }
 
 // ---------- Clientes e cobranças ----------
@@ -378,6 +477,10 @@ const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL
 const hoje = () => new Date().toLocaleDateString("sv-SE");
 const dataBR = (s) => s.split("-").reverse().join("/");
 const soma = (l) => l.reduce((t, c) => t + c.amount, 0);
+// Quantos dias faltam para o vencimento (0 = hoje, negativo = já venceu)
+const dias = (due) => Math.round((new Date(due + "T00:00:00") - new Date(hoje() + "T00:00:00")) / 86400000);
+const avisoDias = () => +cfg.warnDays || 7;
+const textoPrazo = (d) => d === 0 ? "vence hoje" : d === 1 ? "vence amanhã" : "vence em " + d + " dias";
 const ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
 function mk(tag, text, cls) {
   const e = document.createElement(tag);
@@ -412,8 +515,10 @@ function start(user) {
     renderList();
   }, falha));
   unsubs.push(onSnapshot(doc(db, "users", uid, "settings", "profile"), (s) => {
-    pix = (s.data() || {}).pix || "";
-    if (document.activeElement !== $("pix")) $("pix").value = pix;
+    cfg = s.data() || {};
+    renderProfileHeader();
+    if (!$("pProfile").contains(document.activeElement)) fillProfileForm();
+    renderList();
   }, () => {}));
   unsubs.push(onSnapshot(collection(db, "users", uid, "charges"), (s) => {
     charges = s.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -422,7 +527,7 @@ function start(user) {
 }
 function stop() {
   unsubs.forEach((u) => u());
-  unsubs = []; uid = null; clients = []; charges = []; openId = null; pix = "";
+  unsubs = []; uid = null; clients = []; charges = []; openId = null; cfg = {};
   $("clientView").hidden = true; $("listView").hidden = false;
 }
 
@@ -437,6 +542,7 @@ function renderList() {
     const mine = charges.filter((x) => x.clientId === c.id);
     const pend = mine.filter((x) => !x.paid);
     const late = pend.some((x) => x.due < hoje());
+    const prox = pend.map((x) => dias(x.due)).filter((d) => d >= 0 && d <= avisoDias()).sort((a, b) => a - b)[0];
     const abertos = [...grupos(mine).values()].filter((l) => l.some((x) => !x.paid));
     const li = mk("li"), b = mk("button", null, "item");
     b.type = "button";
@@ -450,6 +556,8 @@ function renderList() {
         : abertos.length + " parcelamentos em andamento";
       left.append(document.createElement("br"), mk("span", txt, "val"));
     }
+    if (!late && prox !== undefined)
+      left.append(document.createElement("br"), mk("span", "Atenção: " + textoPrazo(prox), "val late"));
     b.append(av, left,
       mk("span", pend.length ? brl(soma(pend)) + (late ? " (vencida)" : "") : "Em dia", "val" + (late ? " late" : "")));
     b.onclick = () => { openId = c.id; fillData(c); setTab("charges"); $("listView").hidden = true; $("clientView").hidden = false; renderClient(); };
@@ -487,8 +595,10 @@ function renderGroups(mine) {
     if (quitado) {
       li.append(mk("div", "Cliente quitou tudo (" + l.length + " parcelas pagas)", "val good"));
     } else {
+      const d = dias(falta[0].due), vermelho = d <= avisoDias();
       li.append(mk("div", pagas.length + " de " + l.length + " parcelas pagas. Falta " + brl(soma(falta)) + ".", "val"));
-      li.append(mk("div", "Próxima parcela: " + dataBR(falta[0].due), "val" + (falta[0].due < hoje() ? " late" : "")));
+      li.append(mk("div", "Próxima parcela: " + dataBR(falta[0].due) +
+        (d < 0 ? " (vencida)" : d <= avisoDias() ? " (" + textoPrazo(d) + ")" : ""), "val" + (vermelho ? " late" : "")));
       const acts = mk("div", null, "acts");
       const q = mk("button", "Cliente quitou tudo", "link");
       q.type = "button";
@@ -519,6 +629,7 @@ function renderClient() {
   if (!mine.length) ul.append(mk("li", "Nenhuma cobrança ainda. Preencha acima para criar a primeira.", "empty"));
   for (const x of mine) {
     const late = !x.paid && x.due < hoje();
+    const d = dias(x.due), perto = !x.paid && d >= 0 && d <= avisoDias();
     const li = mk("li", null, "charge");
     const head = mk("div", null, "chead");
     const del = mk("button", null, "trash");
@@ -532,7 +643,9 @@ function renderClient() {
     };
     head.append(mk("div", x.description, "nm"), del);
     li.append(head,
-      mk("div", brl(x.amount) + ", vence em " + dataBR(x.due) + (x.paid ? " (paga)" : late ? " (vencida)" : ""), "val" + (late ? " late" : "")));
+      mk("div", brl(x.amount) + ", vence em " + dataBR(x.due) +
+        (x.paid ? " (paga)" : late ? " (vencida)" : perto ? " (" + textoPrazo(d) + ")" : ""), "val" + (late || perto ? " late" : "")));
+    if (perto) li.append(mk("div", "Atenção: " + (x.installment ? "esta parcela" : "este valor") + " está prestes a vencer.", "nm late"));
     const acts = mk("div", null, "acts");
     const pay = mk("button", x.paid ? "Desfazer pagamento" : "Marcar como paga", "link");
     pay.type = "button";
@@ -640,26 +753,30 @@ $("addCharge").addEventListener("submit", async (ev) => {
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-let pix = "", period = "month", mainTab = "clients", waPhone = "";
+let period = "month", mainTab = "clients", waPhone = "";
 let selM = new Date().getMonth(), selY = new Date().getFullYear(), cFrom = "", cTo = "";
 
 function setMain(t) {
   mainTab = t; openId = null;
   $("clientView").hidden = true; $("listView").hidden = false;
-  for (const [k, b, pane] of [["clients", "mtClients", "pClients"], ["summary", "mtSummary", "pSummary"], ["settings", "mtSettings", "pSettings"]]) {
+  for (const [k, b, pane] of [["clients", "mtClients", "pClients"], ["summary", "mtSummary", "pSummary"], ["profile", "mtProfile", "pProfile"]]) {
     $(b).setAttribute("aria-selected", String(k === t));
     $(pane).hidden = k !== t;
   }
   if (t === "summary") renderSummary();
+  if (t === "profile") { renderProfileHeader(); fillProfileForm(); }
+  window.scrollTo(0, 0);
 }
 $("mtClients").onclick = () => setMain("clients");
 $("mtSummary").onclick = () => setMain("summary");
-$("mtSettings").onclick = () => setMain("settings");
+$("mtProfile").onclick = () => setMain("profile");
+$("topAv").onclick = () => setMain("profile");
 
 function openWA(c, x) {
-  const linhaPix = pix ? " Minha chave Pix: " + pix + "." : "";
+  const linhaPix = cfg.pix ? " Minha chave Pix: " + cfg.pix + "." : "";
+  const assina = cfg.business ? " — " + cfg.business : "";
   $("waText").value = "Olá, " + c.name.split(" ")[0] + "! Passando para lembrar da cobrança de " + x.description +
-    ", no valor de " + brl(x.amount) + ", com vencimento em " + dataBR(x.due) + "." + linhaPix + " Qualquer dúvida, é só me chamar.";
+    ", no valor de " + brl(x.amount) + ", com vencimento em " + dataBR(x.due) + "." + linhaPix + " Qualquer dúvida, é só me chamar." + assina;
   waPhone = (c.phone || "").replace(/\D/g, "");
   if (waPhone && waPhone.length <= 11) waPhone = "55" + waPhone;
   $("wa").hidden = false;
@@ -670,27 +787,32 @@ $("waGo").onclick = () => {
 };
 $("waCancel").onclick = () => { $("wa").hidden = true; };
 
-// Aviso na tela inicial: o que venceu e o que vence hoje
+// Avisos na tela inicial: o que venceu, o que vence hoje e o que está prestes a vencer
 function renderAlerts() {
   const box = $("alerts");
   box.replaceChildren();
-  const t = hoje();
-  const late = charges.filter((x) => !x.paid && x.due <= t).sort((a, b) => (a.due < b.due ? -1 : 1));
-  const rows = late.map((x) => [clients.find((k) => k.id === x.clientId), x]).filter(([c]) => c);
-  if (!rows.length) return;
-  box.append(mk("p", "Para cobrar agora", "nm"));
-  const ul = mk("ul", null, "list");
-  for (const [c, x] of rows) {
-    const li = mk("li", null, "charge");
-    li.append(mk("div", c.name + ": " + x.description, "nm"),
-      mk("div", brl(x.amount) + (x.due === t ? ", vence hoje" : ", venceu em " + dataBR(x.due)), "val late"));
-    const acts = mk("div", null, "acts");
-    const b = mk("button", "Cobrar no WhatsApp", "link");
-    b.type = "button";
-    b.onclick = () => openWA(c, x);
-    acts.append(b); li.append(acts); ul.append(li);
-  }
-  box.append(ul);
+  const t = hoje(), n = avisoDias();
+  const linhas = (f) => charges.filter(f).sort((a, b) => (a.due < b.due ? -1 : 1))
+    .map((x) => [clients.find((k) => k.id === x.clientId), x]).filter(([c]) => c);
+  const bloco = (titulo, rows, texto) => {
+    if (!rows.length) return;
+    box.append(mk("p", titulo, "nm"));
+    const ul = mk("ul", null, "list");
+    for (const [c, x] of rows) {
+      const li = mk("li", null, "charge");
+      li.append(mk("div", c.name + ": " + x.description, "nm"), mk("div", texto(x), "val late"));
+      const acts = mk("div", null, "acts");
+      const b = mk("button", "Cobrar no WhatsApp", "link");
+      b.type = "button";
+      b.onclick = () => openWA(c, x);
+      acts.append(b); li.append(acts); ul.append(li);
+    }
+    box.append(ul);
+  };
+  bloco("Para cobrar agora", linhas((x) => !x.paid && x.due <= t),
+    (x) => brl(x.amount) + (x.due === t ? ", vence hoje" : ", venceu em " + dataBR(x.due)));
+  bloco("Prestes a vencer", linhas((x) => !x.paid && x.due > t && dias(x.due) <= n),
+    (x) => brl(x.amount) + ", " + textoPrazo(dias(x.due)) + " (" + dataBR(x.due) + ")");
 }
 
 function faixa() {
@@ -756,12 +878,138 @@ $("perFrom").onchange = () => { cFrom = $("perFrom").value; renderSummary(); };
 $("perTo").onchange = () => { cTo = $("perTo").value; renderSummary(); };
 setPeriod("month");
 
-$("setForm").addEventListener("submit", async (ev) => {
+// ---------- Perfil e configurações ----------
+function putAv(el, photo, nome) {
+  el.replaceChildren();
+  if (photo) {
+    const img = mk("img");
+    img.src = photo; img.alt = "";
+    el.append(img);
+  } else {
+    el.textContent = ((nome || "?").trim().charAt(0) || "?").toUpperCase();
+  }
+}
+function renderProfileHeader() {
+  const u = auth.currentUser;
+  if (!u) return;
+  const nome = u.displayName || "";
+  $("pfName").textContent = nome || "Sem nome";
+  $("pfMail").textContent = u.email || "";
+  putAv($("pfAv"), cfg.photo, nome);
+  const top = $("topAv");
+  top.hidden = !cfg.photo;
+  if (cfg.photo) putAv(top, cfg.photo, nome);
+  $("pfPhotoDel").hidden = !cfg.photo;
+  $("pfPhotoBtn").textContent = cfg.photo ? "Trocar foto" : "Adicionar foto";
+}
+function fillProfileForm() {
+  const u = auth.currentUser;
+  if (!u) return;
+  $("pfNameIn").value = u.displayName || "";
+  $("pfBiz").value = cfg.business || "";
+  $("pix").value = cfg.pix || "";
+  $("pfWarn").value = String(cfg.warnDays || 7);
+}
+const settingsRef = () => doc(db, "users", uid, "settings", "profile");
+
+$("dataProfile").addEventListener("submit", async (ev) => {
   ev.preventDefault();
+  const u = auth.currentUser, nome = $("pfNameIn").value.trim();
+  if (!nome) return say($("msgData"), "Digite seu nome.", "err");
   try {
-    await setDoc(doc(db, "users", uid, "settings", "profile"), { pix: $("pix").value.trim() }, { merge: true });
-    say($("msg3"), "Chave Pix salva.", "ok");
-  } catch (e) { say($("msg3"), "Não foi possível salvar. Tente de novo.", "err"); }
+    if (nome !== (u.displayName || "")) await updateProfile(u, { displayName: nome });
+    await setDoc(settingsRef(), {
+      business: $("pfBiz").value.trim(), pix: $("pix").value.trim(), warnDays: +$("pfWarn").value
+    }, { merge: true });
+    $("hello").textContent = "Olá, " + nome.split(" ")[0] + ".";
+    renderProfileHeader();
+    say($("msgData"), "Dados salvos.", "ok");
+  } catch (e) { say($("msgData"), "Não foi possível salvar. Tente de novo.", "err"); }
+});
+
+// Foto: reduz para 240x240 e guarda junto com seus dados (não precisa de plano pago)
+function reduzFoto(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(img.width, img.height), c = document.createElement("canvas");
+      c.width = c.height = 240;
+      c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 240, 240);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("foto")); };
+    img.src = url;
+  });
+}
+$("pfPhotoBtn").onclick = () => $("pfFile").click();
+$("pfFile").onchange = async () => {
+  const f = $("pfFile").files[0];
+  $("pfFile").value = "";
+  if (!f) return;
+  try {
+    const foto = await reduzFoto(f);
+    await setDoc(settingsRef(), { photo: foto }, { merge: true });
+    say($("msgPhoto"), "Foto atualizada.", "ok");
+  } catch (e) { say($("msgPhoto"), "Não foi possível usar essa foto. Tente outra.", "err"); }
+};
+$("pfPhotoDel").onclick = async () => {
+  try {
+    await setDoc(settingsRef(), { photo: "" }, { merge: true });
+    say($("msgPhoto"), "Foto removida.", "ok");
+  } catch (e) { say($("msgPhoto"), "Não foi possível remover. Tente de novo.", "err"); }
+};
+
+async function confirmarSenha(senha) {
+  const u = auth.currentUser;
+  await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, senha));
+  return u;
+}
+
+$("mailForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const novo = $("newMail").value.trim(), senha = $("mailPass").value, m = $("msgMail");
+  if (!novo) return say(m, "Digite o novo e-mail.", "err");
+  if (!senha) return say(m, "Digite sua senha atual.", "err");
+  try {
+    const u = await confirmarSenha(senha);
+    await verifyBeforeUpdateEmail(u, novo);
+    $("newMail").value = ""; $("mailPass").value = "";
+    say(m, "Enviamos um link para " + novo + ". Toque nele para confirmar. Depois, entre de novo com o novo e-mail.", "ok");
+  } catch (e) { say(m, erroSenha(e), "err"); }
+});
+
+$("passForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const velha = $("oldPass").value, nova = $("newPass").value, m = $("msgPass");
+  if (!velha) return say(m, "Digite sua senha atual.", "err");
+  if (nova.length < 6) return say(m, "A nova senha precisa ter pelo menos 6 caracteres.", "err");
+  if (nova !== $("newPass2").value) return say(m, "As duas senhas novas não são iguais.", "err");
+  try {
+    const u = await confirmarSenha(velha);
+    await updatePassword(u, nova);
+    $("oldPass").value = ""; $("newPass").value = ""; $("newPass2").value = "";
+    say(m, "Senha trocada.", "ok");
+  } catch (e) { say(m, erroSenha(e), "err"); }
+});
+
+$("delForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const senha = $("delPass").value, m = $("msgDel");
+  if (!senha) return say(m, "Digite sua senha atual.", "err");
+  if (!confirm("Tem certeza? Sua conta, seus clientes e suas cobranças serão apagados para sempre.")) return;
+  try {
+    const u = await confirmarSenha(senha);
+    const refs = [...charges.map((x) => doc(db, "users", uid, "charges", x.id)),
+      ...clients.map((x) => doc(db, "users", uid, "clients", x.id))];
+    for (let i = 0; i < refs.length; i += 400) {
+      const b = writeBatch(db);
+      refs.slice(i, i + 400).forEach((r) => b.delete(r));
+      await b.commit();
+    }
+    try { await deleteDoc(settingsRef()); } catch (e) {}
+    await deleteUser(u);
+  } catch (e) { say(m, erroSenha(e), "err"); }
 });
 
 function setTab(t) {
