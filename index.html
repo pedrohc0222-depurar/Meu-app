@@ -2,35 +2,48 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meu app</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #eef3f0; --ink: #10312e; --muted: #5b716d; --line: #c5d3ce;
-    --brand: #0f5c54; --brand-ink: #ffffff; --warn: #a3301f; --ok: #0f5c54;
+    --bg: #f2f7f6; --card: #ffffff; --tint: #e2eeeb; --ink: #0d2b28; --muted: #5d7571; --line: #d6e3e0;
+    --brand: #0f766e; --grad: linear-gradient(135deg, #0f766e, #16a394); --brand-ink: #ffffff;
+    --warn: #b4321f; --ok: #0f766e; --glow1: rgba(45,212,191,.28); --glow2: rgba(15,118,110,.16);
+    --shadow: 0 1px 2px rgba(13,43,40,.06), 0 6px 18px rgba(13,43,40,.06);
+    --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%230f766e' fill-opacity='.14'/%3E%3C/svg%3E");
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0e1a19; --ink: #e6f0ed; --muted: #93aaa5; --line: #2a3f3c;
-            --brand: #5ad1bf; --brand-ink: #062320; --warn: #ff9b8a; --ok: #5ad1bf; }
+    :root { --bg: #0b1514; --card: #13211f; --tint: #1a2c29; --ink: #e8f2ef; --muted: #8fa8a3; --line: #25393a;
+      --brand: #5ad1bf; --grad: linear-gradient(135deg, #2bb5a2, #5ad1bf); --brand-ink: #04211d;
+      --warn: #ff9b8a; --ok: #5ad1bf; --glow1: rgba(90,209,191,.14); --glow2: rgba(43,181,162,.10);
+      --shadow: 0 1px 2px rgba(0,0,0,.35);
+      --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%235ad1bf' fill-opacity='.10'/%3E%3C/svg%3E"); }
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--ink);
+  html { background: var(--bg); }
+  body { margin: 0; background: transparent; color: var(--ink);
     font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
-  main { max-width: 440px; margin: 0 auto; padding: 48px 24px 64px; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(480px 300px at 105% -4%, var(--glow1), transparent 70%),
+                radial-gradient(420px 320px at -12% 100%, var(--glow2), transparent 70%), var(--dots); }
+  main { max-width: 440px; margin: 0 auto; padding: 40px 20px 120px; }
   h1 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 700;
-       font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 0 0 32px; }
-  .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-  .tabs button { background: none; border: 0; padding: 0 0 10px; font: 500 1rem Inter, sans-serif;
-    color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--brand); }
+       font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.07; margin: 0 0 12px; letter-spacing: -0.02em; }
+  #hello { font-size: 1.9rem; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .tabs { display: flex; gap: 4px; background: var(--tint); padding: 4px; border-radius: 12px; margin-bottom: 20px; }
+  .tabs button { flex: 1; background: none; border: 0; padding: 9px 0; border-radius: 9px;
+    font: 500 .95rem Inter, sans-serif; color: var(--muted); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
   label { display: block; font-weight: 500; margin: 16px 0 6px; }
-  input { width: 100%; padding: 12px 14px; font: inherit; color: var(--ink); background: transparent;
-    border: 1px solid var(--line); border-radius: 8px; }
-  input:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  input, textarea { width: 100%; padding: 13px 14px; font: inherit; color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
   .primary { width: 100%; margin-top: 24px; padding: 14px; font: 500 1rem Inter, sans-serif;
-    background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 8px; cursor: pointer; }
+    background: var(--grad); color: var(--brand-ink); border: 0; border-radius: 12px; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(15,118,110,.25); }
   .primary:disabled { opacity: .6; cursor: wait; }
   .link { background: none; border: 0; padding: 0; margin-top: 16px; color: var(--ink);
     font: inherit; text-decoration: underline; cursor: pointer; }
@@ -39,32 +52,43 @@
   .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .top .link { margin: 0; }
   h2 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 1.75rem; margin: 16px 0 4px; }
-  .row { display: flex; gap: 8px; margin: 16px 0 8px; }
-  .row input { flex: 1; min-width: 0; }
-  .row .primary { width: auto; margin: 0; padding: 12px 18px; }
   .grid { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin-top: 16px; }
   .grid .full { grid-column: 1 / -1; }
   .grid .primary { margin-top: 8px; }
   .list { list-style: none; margin: 16px 0 0; padding: 0; }
-  .list li { border-top: 1px solid var(--line); }
-  .item { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 0;
+  .list li { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 10px; }
+  .item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px;
     background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .av { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
+    background: var(--tint); color: var(--brand); font: 700 1.05rem "Bricolage Grotesque", Inter, sans-serif; }
+  .mid { flex: 1; min-width: 0; }
   .nm { font-weight: 500; }
   .val { color: var(--muted); }
   .late { color: var(--warn); }
-  .empty { padding: 16px 0; color: var(--muted); }
-  .charge { padding: 14px 0; }
+  .empty { padding: 16px; color: var(--muted); }
+  .charge { padding: 14px 16px; }
+  .chead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .trash { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0;
+    border-radius: 12px; background: var(--tint); color: var(--warn); cursor: pointer; margin: -4px -4px 0 0; }
+  .trash svg { width: 20px; height: 20px; }
   .acts { display: flex; flex-wrap: wrap; gap: 0 20px; }
-  .acts .link { margin-top: 6px; }
-  textarea { width: 100%; padding: 12px 14px; font: inherit; color: var(--ink); background: transparent;
-    border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
-  textarea:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .acts .link { margin-top: 8px; }
   #cSvc { margin: 0 0 4px; }
   .alerts { margin-top: 24px; }
-  .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; margin-bottom: 10px;
+    background: var(--card); border-radius: 16px; box-shadow: var(--shadow); }
   .stat strong { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 1.5rem; }
-  #wa { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
-  #wa .sheet { background: var(--bg); width: 100%; max-width: 440px; padding: 24px 24px 32px; border-radius: 16px 16px 0 0; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center;
+    background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  #bar .set { display: flex; width: 100%; max-width: 440px; }
+  #bar button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; background: none;
+    border: 0; padding: 6px 0; font: 500 .75rem Inter, sans-serif; color: var(--muted); cursor: pointer; }
+  #bar button svg { width: 24px; height: 24px; }
+  #bar button[aria-selected="true"] { color: var(--brand); }
+  #wa { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+  #wa .sheet { background: var(--bg); width: 100%; max-width: 440px; padding: 24px 24px 32px; border-radius: 20px 20px 0 0; }
   #wa h2 { margin-top: 0; }
   [hidden] { display: none !important; }
 </style>
@@ -75,10 +99,6 @@
   <section id="vAuth">
     <h1>Nunca mais corra atrás de cliente pra cobrar.</h1>
     <p class="sub">Organize seus clientes, cobranças e o que você tem a receber.</p>
-    <div class="tabs" role="tablist">
-      <button id="tabLogin" role="tab" aria-selected="true">Entrar</button>
-      <button id="tabSignup" role="tab" aria-selected="false">Criar conta</button>
-    </div>
     <form id="form" novalidate>
       <div id="nameBox" hidden>
         <label for="name">Seu nome</label>
@@ -108,11 +128,6 @@
   <section id="vHome" hidden>
     <div id="listView">
       <div class="top"><h1 id="hello">Olá.</h1><button class="link" id="out2" type="button">Sair</button></div>
-      <div class="tabs" role="tablist">
-        <button id="mtClients" type="button" role="tab" aria-selected="true">Clientes</button>
-        <button id="mtSummary" type="button" role="tab" aria-selected="false">Resumo</button>
-        <button id="mtSettings" type="button" role="tab" aria-selected="false">Ajustes</button>
-      </div>
       <div id="pClients">
       <p class="sub" id="totalLine"></p>
       <div class="alerts" id="alerts"></div>
@@ -188,6 +203,19 @@
   </section>
 </main>
 
+<!-- Abas fixas embaixo, como no Instagram -->
+<nav id="bar" aria-label="Navegação">
+  <div class="set" id="navAuth" role="tablist">
+    <button id="tabLogin" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H4"/></svg>Entrar</button>
+    <button id="tabSignup" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M19 8v6M16 11h6"/></svg>Criar conta</button>
+  </div>
+  <div class="set" id="navHome" role="tablist" hidden>
+    <button id="mtClients" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/></svg>Clientes</button>
+    <button id="mtSummary" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Resumo</button>
+    <button id="mtSettings" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ajustes</button>
+  </div>
+</nav>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
@@ -214,6 +242,9 @@ let mode = "login";
 
 function show(view) {
   for (const v of ["vAuth", "vVerify", "vHome"]) $(v).hidden = (v !== view);
+  $("bar").hidden = view === "vVerify";
+  $("navAuth").hidden = view !== "vAuth";
+  $("navHome").hidden = view !== "vHome";
 }
 function say(el, text, kind) { el.textContent = text; el.className = "msg " + (kind || ""); }
 
@@ -306,6 +337,7 @@ const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL
 const hoje = () => new Date().toLocaleDateString("sv-SE");
 const dataBR = (s) => s.split("-").reverse().join("/");
 const soma = (l) => l.reduce((t, c) => t + c.amount, 0);
+const ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
 function mk(tag, text, cls) {
   const e = document.createElement(tag);
   if (text != null) e.textContent = text;
@@ -353,10 +385,11 @@ function renderList() {
     const late = pend.some((x) => x.due < hoje());
     const li = mk("li"), b = mk("button", null, "item");
     b.type = "button";
-    const left = mk("span");
+    const av = mk("span", (c.name || "?").trim().charAt(0).toUpperCase(), "av");
+    const left = mk("span", null, "mid");
     left.append(mk("span", c.name, "nm"));
     if (c.service) left.append(document.createElement("br"), mk("span", c.service, "val"));
-    b.append(left,
+    b.append(av, left,
       mk("span", pend.length ? brl(soma(pend)) + (late ? " (vencida)" : "") : "Em dia", "val" + (late ? " late" : "")));
     b.onclick = () => { openId = c.id; fillData(c); setTab("charges"); $("listView").hidden = true; $("clientView").hidden = false; renderClient(); };
     li.append(b); ul.append(li);
@@ -377,23 +410,31 @@ function renderClient() {
   for (const x of mine) {
     const late = !x.paid && x.due < hoje();
     const li = mk("li", null, "charge");
-    li.append(mk("div", x.description, "nm"),
+    const head = mk("div", null, "chead");
+    const del = mk("button", null, "trash");
+    del.type = "button";
+    del.setAttribute("aria-label", "Excluir cobrança");
+    del.innerHTML = ICON_TRASH;
+    del.onclick = () => {
+      if (confirm("Excluir esta cobrança?"))
+        deleteDoc(doc(db, "users", uid, "charges", x.id))
+          .catch(() => say($("msg3"), "Não foi possível excluir. Tente de novo.", "err"));
+    };
+    head.append(mk("div", x.description, "nm"), del);
+    li.append(head,
       mk("div", brl(x.amount) + ", vence em " + dataBR(x.due) + (x.paid ? " (paga)" : late ? " (vencida)" : ""), "val" + (late ? " late" : "")));
     const acts = mk("div", null, "acts");
     const pay = mk("button", x.paid ? "Desfazer pagamento" : "Marcar como paga", "link");
     pay.type = "button";
     pay.onclick = () => updateDoc(doc(db, "users", uid, "charges", x.id), { paid: !x.paid, paidAt: x.paid ? null : hoje() })
       .catch(() => say($("msg3"), "Não foi possível salvar. Tente de novo.", "err"));
-    const del = mk("button", "Excluir", "link");
-    del.type = "button";
-    del.onclick = () => { if (confirm("Excluir esta cobrança?")) deleteDoc(doc(db, "users", uid, "charges", x.id)); };
     if (!x.paid) {
       const wa = mk("button", "Cobrar no WhatsApp", "link");
       wa.type = "button";
       wa.onclick = () => openWA(c, x);
       acts.append(wa);
     }
-    acts.append(pay, del); li.append(acts); ul.append(li);
+    acts.append(pay); li.append(acts); ul.append(li);
   }
 }
 $("back").onclick = () => { openId = null; $("clientView").hidden = true; $("listView").hidden = false; };
@@ -427,7 +468,8 @@ $("addCharge").addEventListener("submit", async (ev) => {
 let pix = "", period = "month", mainTab = "clients", waPhone = "";
 
 function setMain(t) {
-  mainTab = t;
+  mainTab = t; openId = null;
+  $("clientView").hidden = true; $("listView").hidden = false;
   for (const [k, b, pane] of [["clients", "mtClients", "pClients"], ["summary", "mtSummary", "pSummary"], ["settings", "mtSettings", "pSettings"]]) {
     $(b).setAttribute("aria-selected", String(k === t));
     $(pane).hidden = k !== t;
