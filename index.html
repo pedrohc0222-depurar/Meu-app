@@ -36,6 +36,36 @@
     font: inherit; text-decoration: underline; cursor: pointer; }
   .msg { min-height: 1.5em; margin: 16px 0 0; font-size: .95rem; }
   .msg.err { color: var(--warn); } .msg.ok { color: var(--ok); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .top .link { margin: 0; }
+  h2 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 1.75rem; margin: 16px 0 4px; }
+  .row { display: flex; gap: 8px; margin: 16px 0 8px; }
+  .row input { flex: 1; min-width: 0; }
+  .row .primary { width: auto; margin: 0; padding: 12px 18px; }
+  .grid { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin-top: 16px; }
+  .grid .full { grid-column: 1 / -1; }
+  .grid .primary { margin-top: 8px; }
+  .list { list-style: none; margin: 16px 0 0; padding: 0; }
+  .list li { border-top: 1px solid var(--line); }
+  .item { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 0;
+    background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .nm { font-weight: 500; }
+  .val { color: var(--muted); }
+  .late { color: var(--warn); }
+  .empty { padding: 16px 0; color: var(--muted); }
+  .charge { padding: 14px 0; }
+  .acts { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .acts .link { margin-top: 6px; }
+  textarea { width: 100%; padding: 12px 14px; font: inherit; color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+  textarea:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  #cSvc { margin: 0 0 4px; }
+  .alerts { margin-top: 24px; }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+  .stat strong { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 1.5rem; }
+  #wa { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+  #wa .sheet { background: var(--bg); width: 100%; max-width: 440px; padding: 24px 24px 32px; border-radius: 16px 16px 0 0; }
+  #wa h2 { margin-top: 0; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -74,11 +104,87 @@
     <p class="msg" id="msg2" role="status"></p>
   </section>
 
-  <!-- Tela inicial (provisória) -->
+  <!-- Tela inicial: clientes -->
   <section id="vHome" hidden>
-    <h1 id="hello">Tudo certo.</h1>
-    <p class="sub">Sua conta está pronta. A lista de clientes vai aparecer aqui.</p>
-    <button class="link" id="out2" type="button">Sair</button>
+    <div id="listView">
+      <div class="top"><h1 id="hello">Olá.</h1><button class="link" id="out2" type="button">Sair</button></div>
+      <div class="tabs" role="tablist">
+        <button id="mtClients" type="button" role="tab" aria-selected="true">Clientes</button>
+        <button id="mtSummary" type="button" role="tab" aria-selected="false">Resumo</button>
+        <button id="mtSettings" type="button" role="tab" aria-selected="false">Ajustes</button>
+      </div>
+      <div id="pClients">
+      <p class="sub" id="totalLine"></p>
+      <div class="alerts" id="alerts"></div>
+      <form id="addClient" class="grid" novalidate>
+        <input class="full" id="cName" placeholder="Nome do cliente" aria-label="Nome do cliente" autocomplete="off">
+        <input class="full" id="cPhone" type="tel" inputmode="tel" placeholder="WhatsApp com DDD (ex.: 11 91234-5678)" aria-label="WhatsApp do cliente" autocomplete="off">
+        <input class="full" id="cService" placeholder="Serviço prestado (ex.: Pintura da sala)" aria-label="Serviço prestado" autocomplete="off">
+        <button class="primary full" type="submit">Adicionar cliente</button>
+      </form>
+      <ul class="list" id="clients"></ul>
+      </div>
+      <!-- Resumo geral -->
+      <div id="pSummary" hidden>
+        <div class="tabs">
+          <button id="perWeek" type="button" aria-selected="false">Semana</button>
+          <button id="perMonth" type="button" aria-selected="true">Mês</button>
+        </div>
+        <p class="val" id="perLabel"></p>
+        <div id="stats"></div>
+        <ul class="list" id="byClient"></ul>
+      </div>
+      <!-- Ajustes -->
+      <div id="pSettings" hidden>
+        <form id="setForm" novalidate>
+          <label for="pix">Sua chave Pix</label>
+          <input id="pix" placeholder="CPF, email, telefone ou chave aleatória" autocomplete="off">
+          <p class="val">Ela vai junto na mensagem de cobrança.</p>
+          <button class="primary" type="submit">Salvar</button>
+        </form>
+      </div>
+    </div>
+    <!-- Pasta do cliente: cobranças -->
+    <div id="clientView" hidden>
+      <button class="link" id="back" type="button">Voltar para os clientes</button>
+      <h2 id="cTitle"></h2>
+      <p class="val" id="cSvc"></p>
+      <p class="sub" id="cTotal"></p>
+      <div class="tabs" role="tablist">
+        <button id="tabChargesBtn" type="button" role="tab" aria-selected="true">Cobranças</button>
+        <button id="tabDataBtn" type="button" role="tab" aria-selected="false">Dados do cliente</button>
+      </div>
+      <div id="paneCharges">
+      <form id="addCharge" class="grid" novalidate>
+        <input class="full" id="chDesc" placeholder="Descrição (ex.: Instalação)" aria-label="Descrição" autocomplete="off">
+        <input id="chValue" inputmode="decimal" placeholder="Valor (ex.: 150,00)" aria-label="Valor">
+        <input id="chDue" type="date" aria-label="Vencimento">
+        <button class="primary full" type="submit">Adicionar cobrança</button>
+      </form>
+      <ul class="list" id="charges"></ul>
+      </div>
+      <form id="dataForm" hidden novalidate>
+        <label for="dName">Nome</label>
+        <input id="dName" autocomplete="off">
+        <label for="dPhone">Telefone (WhatsApp)</label>
+        <input id="dPhone" type="tel" inputmode="tel" placeholder="(11) 91234-5678">
+        <label for="dService">Serviço prestado</label>
+        <input id="dService" autocomplete="off">
+        <label for="dNotes">Observações</label>
+        <textarea id="dNotes" rows="4" placeholder="Ex.: combinou desconto, prefere pagar no dia 5"></textarea>
+        <button class="primary" type="submit">Salvar dados</button>
+      </form>
+    </div>
+    <p class="msg" id="msg3" role="status"></p>
+    <div id="wa" hidden role="dialog" aria-label="Mensagem de cobrança">
+      <div class="sheet">
+        <h2>Mensagem de cobrança</h2>
+        <p class="val">Você pode mudar o texto antes de enviar.</p>
+        <textarea id="waText" rows="7" aria-label="Texto da mensagem"></textarea>
+        <button class="primary" id="waGo" type="button">Abrir no WhatsApp</button>
+        <button class="link" id="waCancel" type="button">Cancelar</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -87,6 +193,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendEmailVerification, sendPasswordResetEmail, updateProfile,
   onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc,
+  serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAlaIZCFwYUVFMyPcuJ8uJufY4adjoqHw8",
@@ -96,7 +204,9 @@ const firebaseConfig = {
   messagingSenderId: "297290268537",
   appId: "1:297290268537:web:2b31b537ed7a291f8fb9a8"
 };
-const auth = getAuth(initializeApp(firebaseConfig));
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 auth.languageCode = "pt-BR";
 
 const $ = (id) => document.getElementById(id);
@@ -179,16 +289,268 @@ $("confirmed").onclick = async () => {
 $("out1").onclick = $("out2").onclick = () => signOut(auth);
 
 function render(user) {
-  if (!user) { show("vAuth"); return; }
+  if (!user) { stop(); show("vAuth"); return; }
   if (!user.emailVerified) {
     $("verifyText").textContent = "Enviamos um link para " + user.email + ". Toque nele e depois volte aqui.";
     say($("msg2"), "");
-    show("vVerify"); return;
+    stop(); show("vVerify"); return;
   }
   const first = (user.displayName || "").split(" ")[0];
   $("hello").textContent = first ? "Olá, " + first + "." : "Tudo certo.";
+  start(user);
   show("vHome");
 }
+
+// ---------- Clientes e cobranças ----------
+const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const hoje = () => new Date().toLocaleDateString("sv-SE");
+const dataBR = (s) => s.split("-").reverse().join("/");
+const soma = (l) => l.reduce((t, c) => t + c.amount, 0);
+function mk(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+let uid = null, clients = [], charges = [], unsubs = [], openId = null;
+
+function start(user) {
+  const first = (user.displayName || "").split(" ")[0];
+  $("hello").textContent = first ? "Olá, " + first + "." : "Olá.";
+  if (uid === user.uid) return;
+  stop();
+  uid = user.uid;
+  const falha = () => say($("msg3"), "Não foi possível carregar seus dados. Atualize a página.", "err");
+  unsubs.push(onSnapshot(collection(db, "users", uid, "clients"), (s) => {
+    clients = s.docs.map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    renderList();
+  }, falha));
+  unsubs.push(onSnapshot(doc(db, "users", uid, "settings", "profile"), (s) => {
+    pix = (s.data() || {}).pix || "";
+    if (document.activeElement !== $("pix")) $("pix").value = pix;
+  }, () => {}));
+  unsubs.push(onSnapshot(collection(db, "users", uid, "charges"), (s) => {
+    charges = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+    renderList();
+  }, falha));
+}
+function stop() {
+  unsubs.forEach((u) => u());
+  unsubs = []; uid = null; clients = []; charges = []; openId = null; pix = "";
+  $("clientView").hidden = true; $("listView").hidden = false;
+}
+
+function renderList() {
+  const ul = $("clients");
+  ul.replaceChildren();
+  $("totalLine").textContent = "A receber: " + brl(soma(charges.filter((c) => !c.paid)));
+  renderAlerts();
+  if (mainTab === "summary") renderSummary();
+  if (!clients.length) ul.append(mk("li", "Nenhum cliente ainda. Digite um nome acima e toque em Adicionar.", "empty"));
+  for (const c of clients) {
+    const pend = charges.filter((x) => x.clientId === c.id && !x.paid);
+    const late = pend.some((x) => x.due < hoje());
+    const li = mk("li"), b = mk("button", null, "item");
+    b.type = "button";
+    const left = mk("span");
+    left.append(mk("span", c.name, "nm"));
+    if (c.service) left.append(document.createElement("br"), mk("span", c.service, "val"));
+    b.append(left,
+      mk("span", pend.length ? brl(soma(pend)) + (late ? " (vencida)" : "") : "Em dia", "val" + (late ? " late" : "")));
+    b.onclick = () => { openId = c.id; fillData(c); setTab("charges"); $("listView").hidden = true; $("clientView").hidden = false; renderClient(); };
+    li.append(b); ul.append(li);
+  }
+  if (openId) renderClient();
+}
+
+function renderClient() {
+  const c = clients.find((x) => x.id === openId);
+  if (!c) { $("back").onclick(); return; }
+  $("cTitle").textContent = c.name;
+  $("cSvc").textContent = c.service ? "Serviço: " + c.service : "";
+  const mine = charges.filter((x) => x.clientId === openId).sort((a, b) => (a.due < b.due ? -1 : 1));
+  $("cTotal").textContent = "Falta receber: " + brl(soma(mine.filter((x) => !x.paid)));
+  const ul = $("charges");
+  ul.replaceChildren();
+  if (!mine.length) ul.append(mk("li", "Nenhuma cobrança ainda. Preencha acima para criar a primeira.", "empty"));
+  for (const x of mine) {
+    const late = !x.paid && x.due < hoje();
+    const li = mk("li", null, "charge");
+    li.append(mk("div", x.description, "nm"),
+      mk("div", brl(x.amount) + ", vence em " + dataBR(x.due) + (x.paid ? " (paga)" : late ? " (vencida)" : ""), "val" + (late ? " late" : "")));
+    const acts = mk("div", null, "acts");
+    const pay = mk("button", x.paid ? "Desfazer pagamento" : "Marcar como paga", "link");
+    pay.type = "button";
+    pay.onclick = () => updateDoc(doc(db, "users", uid, "charges", x.id), { paid: !x.paid, paidAt: x.paid ? null : hoje() })
+      .catch(() => say($("msg3"), "Não foi possível salvar. Tente de novo.", "err"));
+    const del = mk("button", "Excluir", "link");
+    del.type = "button";
+    del.onclick = () => { if (confirm("Excluir esta cobrança?")) deleteDoc(doc(db, "users", uid, "charges", x.id)); };
+    if (!x.paid) {
+      const wa = mk("button", "Cobrar no WhatsApp", "link");
+      wa.type = "button";
+      wa.onclick = () => openWA(c, x);
+      acts.append(wa);
+    }
+    acts.append(pay, del); li.append(acts); ul.append(li);
+  }
+}
+$("back").onclick = () => { openId = null; $("clientView").hidden = true; $("listView").hidden = false; };
+
+$("addClient").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const name = $("cName").value.trim();
+  if (!name) return say($("msg3"), "Digite o nome do cliente.", "err");
+  try {
+    await addDoc(collection(db, "users", uid, "clients"), { name, phone: $("cPhone").value.trim(), service: $("cService").value.trim(), createdAt: serverTimestamp() });
+    $("cName").value = ""; $("cPhone").value = ""; $("cService").value = ""; say($("msg3"), "");
+  } catch (e) { say($("msg3"), "Não foi possível salvar o cliente. Tente de novo.", "err"); }
+});
+
+$("addCharge").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const description = $("chDesc").value.trim(), due = $("chDue").value;
+  let raw = $("chValue").value.trim();
+  if (raw.includes(",")) raw = raw.replace(/\./g, "").replace(",", ".");
+  const amount = parseFloat(raw);
+  if (!description) return say($("msg3"), "Digite a descrição da cobrança.", "err");
+  if (!(amount > 0)) return say($("msg3"), "Digite um valor maior que zero, como 150,00.", "err");
+  if (!due) return say($("msg3"), "Escolha a data de vencimento.", "err");
+  try {
+    await addDoc(collection(db, "users", uid, "charges"),
+      { clientId: openId, description, amount, due, paid: false, createdAt: serverTimestamp() });
+    $("chDesc").value = ""; $("chValue").value = ""; $("chDue").value = ""; say($("msg3"), "");
+  } catch (e) { say($("msg3"), "Não foi possível salvar a cobrança. Tente de novo.", "err"); }
+});
+
+let pix = "", period = "month", mainTab = "clients", waPhone = "";
+
+function setMain(t) {
+  mainTab = t;
+  for (const [k, b, pane] of [["clients", "mtClients", "pClients"], ["summary", "mtSummary", "pSummary"], ["settings", "mtSettings", "pSettings"]]) {
+    $(b).setAttribute("aria-selected", String(k === t));
+    $(pane).hidden = k !== t;
+  }
+  if (t === "summary") renderSummary();
+}
+$("mtClients").onclick = () => setMain("clients");
+$("mtSummary").onclick = () => setMain("summary");
+$("mtSettings").onclick = () => setMain("settings");
+
+function openWA(c, x) {
+  const linhaPix = pix ? " Minha chave Pix: " + pix + "." : "";
+  $("waText").value = "Olá, " + c.name.split(" ")[0] + "! Passando para lembrar da cobrança de " + x.description +
+    ", no valor de " + brl(x.amount) + ", com vencimento em " + dataBR(x.due) + "." + linhaPix + " Qualquer dúvida, é só me chamar.";
+  waPhone = (c.phone || "").replace(/\D/g, "");
+  if (waPhone && waPhone.length <= 11) waPhone = "55" + waPhone;
+  $("wa").hidden = false;
+}
+$("waGo").onclick = () => {
+  window.open("https://wa.me/" + waPhone + "?text=" + encodeURIComponent($("waText").value), "_blank");
+  $("wa").hidden = true;
+};
+$("waCancel").onclick = () => { $("wa").hidden = true; };
+
+function renderAlerts() {
+  const box = $("alerts");
+  box.replaceChildren();
+  const late = charges.filter((x) => !x.paid && x.due < hoje()).sort((a, b) => (a.due < b.due ? -1 : 1));
+  const rows = late.map((x) => [clients.find((k) => k.id === x.clientId), x]).filter(([c]) => c);
+  if (!rows.length) return;
+  box.append(mk("p", "Vencidas. Quer cobrar?", "nm"));
+  const ul = mk("ul", null, "list");
+  for (const [c, x] of rows) {
+    const li = mk("li", null, "charge");
+    li.append(mk("div", c.name + ": " + x.description, "nm"),
+      mk("div", brl(x.amount) + ", venceu em " + dataBR(x.due), "val late"));
+    const acts = mk("div", null, "acts");
+    const b = mk("button", "Cobrar no WhatsApp", "link");
+    b.type = "button";
+    b.onclick = () => openWA(c, x);
+    acts.append(b); li.append(acts); ul.append(li);
+  }
+  box.append(ul);
+}
+
+function faixa() {
+  const d = new Date(), iso = (x) => x.toLocaleDateString("sv-SE");
+  if (period === "month") {
+    return [iso(new Date(d.getFullYear(), d.getMonth(), 1)), iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)),
+      d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })];
+  }
+  const a = new Date(d); a.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  const b = new Date(a); b.setDate(a.getDate() + 6);
+  const f = (x) => x.toLocaleDateString("pt-BR", { day: "numeric", month: "short" });
+  return [iso(a), iso(b), "Semana de " + f(a) + " a " + f(b)];
+}
+function renderSummary() {
+  const [a, b, label] = faixa(), t = hoje();
+  $("perLabel").textContent = label;
+  const got = charges.filter((x) => x.paid && (x.paidAt || x.due) >= a && (x.paidAt || x.due) <= b);
+  const soon = charges.filter((x) => !x.paid && x.due >= t && x.due >= a && x.due <= b);
+  const late = charges.filter((x) => !x.paid && x.due < t);
+  const box = $("stats");
+  box.replaceChildren();
+  for (const [l, v, cls] of [["Recebido", got, ""], ["A vencer", soon, ""], ["Em atraso", late, "late"]]) {
+    const r = mk("div", null, "stat");
+    r.append(mk("span", l, "val"), mk("strong", brl(soma(v)), cls));
+    box.append(r);
+  }
+  const ul = $("byClient");
+  ul.replaceChildren();
+  for (const c of clients) {
+    const g = soma(got.filter((x) => x.clientId === c.id));
+    const f = soma(charges.filter((x) => !x.paid && x.clientId === c.id));
+    if (!g && !f) continue;
+    const li = mk("li", null, "charge");
+    li.append(mk("div", c.name, "nm"), mk("div", "Recebeu " + brl(g) + " no período. Falta receber " + brl(f) + ".", "val"));
+    ul.append(li);
+  }
+  if (!ul.children.length) ul.append(mk("li", "Nada por aqui ainda neste período.", "empty"));
+}
+function setPeriod(p) {
+  period = p;
+  $("perWeek").setAttribute("aria-selected", String(p === "week"));
+  $("perMonth").setAttribute("aria-selected", String(p === "month"));
+  renderSummary();
+}
+$("perWeek").onclick = () => setPeriod("week");
+$("perMonth").onclick = () => setPeriod("month");
+
+$("setForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  try {
+    await setDoc(doc(db, "users", uid, "settings", "profile"), { pix: $("pix").value.trim() }, { merge: true });
+    say($("msg3"), "Chave Pix salva.", "ok");
+  } catch (e) { say($("msg3"), "Não foi possível salvar. Tente de novo.", "err"); }
+});
+
+function setTab(t) {
+  const d = t === "data";
+  $("tabChargesBtn").setAttribute("aria-selected", String(!d));
+  $("tabDataBtn").setAttribute("aria-selected", String(d));
+  $("paneCharges").hidden = d;
+  $("dataForm").hidden = !d;
+}
+function fillData(c) {
+  $("dName").value = c.name || ""; $("dPhone").value = c.phone || "";
+  $("dService").value = c.service || ""; $("dNotes").value = c.notes || "";
+}
+$("tabChargesBtn").onclick = () => setTab("charges");
+$("tabDataBtn").onclick = () => setTab("data");
+$("dataForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const name = $("dName").value.trim();
+  if (!name) return say($("msg3"), "O cliente precisa ter um nome.", "err");
+  try {
+    await updateDoc(doc(db, "users", uid, "clients", openId), {
+      name, phone: $("dPhone").value.trim(), service: $("dService").value.trim(), notes: $("dNotes").value.trim()
+    });
+    say($("msg3"), "Dados salvos.", "ok");
+  } catch (e) { say($("msg3"), "Não foi possível salvar. Tente de novo.", "err"); }
+});
+
 onAuthStateChanged(auth, render);
 setMode("login");
 </script>
