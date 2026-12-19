@@ -7,26 +7,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f2f7f6; --card: #ffffff; --tint: #e2eeeb; --ink: #0d2b28; --muted: #5d7571; --line: #d6e3e0;
-    --brand: #0f766e; --grad: linear-gradient(135deg, #0f766e, #16a394); --brand-ink: #ffffff;
-    --warn: #b4321f; --ok: #0f766e; --glow1: rgba(45,212,191,.28); --glow2: rgba(15,118,110,.16);
-    --shadow: 0 1px 2px rgba(13,43,40,.06), 0 6px 18px rgba(13,43,40,.06);
-    --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%230f766e' fill-opacity='.14'/%3E%3C/svg%3E");
+    --bg: #f3f6fb; --card: #ffffff; --tint: #e4ebf7; --ink: #0f1b33; --muted: #55627a; --line: #d5dded;
+    --brand: #1d4ed8; --grad: linear-gradient(135deg, #1e40af, #2f6fe4); --brand-ink: #ffffff;
+    --warn: #b4321f; --ok: #1a7f45; --glow1: rgba(59,130,246,.22); --glow2: rgba(30,64,175,.12);
+    --shadow: 0 1px 2px rgba(15,27,51,.06), 0 6px 18px rgba(15,27,51,.07);
+    --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%231d4ed8' fill-opacity='.12'/%3E%3C/svg%3E");
+    --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 220' fill='none' stroke='%231d4ed8' stroke-opacity='.15' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='214' cy='62' r='40'/%3E%3Ccircle cx='214' cy='62' r='27'/%3E%3Cpath d='M214 48v28M207 55h10a5 5 0 0 1 0 10h-10'/%3E%3Crect x='30' y='150' width='28' height='60' rx='5'/%3E%3Crect x='82' y='120' width='28' height='90' rx='5'/%3E%3Crect x='134' y='86' width='28' height='124' rx='5'/%3E%3Cpath d='M20 210h160M30 132l52-34 52-30 36-22M158 50h14v14'/%3E%3C/svg%3E");
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0b1514; --card: #13211f; --tint: #1a2c29; --ink: #e8f2ef; --muted: #8fa8a3; --line: #25393a;
-      --brand: #5ad1bf; --grad: linear-gradient(135deg, #2bb5a2, #5ad1bf); --brand-ink: #04211d;
-      --warn: #ff9b8a; --ok: #5ad1bf; --glow1: rgba(90,209,191,.14); --glow2: rgba(43,181,162,.10);
+    :root { --bg: #0b1220; --card: #121b2e; --tint: #1a2540; --ink: #e8eefb; --muted: #93a1bd; --line: #25324f;
+      --brand: #7aa7ff; --grad: linear-gradient(135deg, #3b6fe0, #7aa7ff); --brand-ink: #06122b;
+      --warn: #ff9b8a; --ok: #6ee7a0; --glow1: rgba(122,167,255,.14); --glow2: rgba(59,111,224,.10);
       --shadow: 0 1px 2px rgba(0,0,0,.35);
-      --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%235ad1bf' fill-opacity='.10'/%3E%3C/svg%3E"); }
+      --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%237aa7ff' fill-opacity='.10'/%3E%3C/svg%3E");
+      --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 220' fill='none' stroke='%237aa7ff' stroke-opacity='.13' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='214' cy='62' r='40'/%3E%3Ccircle cx='214' cy='62' r='27'/%3E%3Cpath d='M214 48v28M207 55h10a5 5 0 0 1 0 10h-10'/%3E%3Crect x='30' y='150' width='28' height='60' rx='5'/%3E%3Crect x='82' y='120' width='28' height='90' rx='5'/%3E%3Crect x='134' y='86' width='28' height='124' rx='5'/%3E%3Cpath d='M20 210h160M30 132l52-34 52-30 36-22M158 50h14v14'/%3E%3C/svg%3E"); }
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); }
   body { margin: 0; background: transparent; color: var(--ink);
-    font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+    font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.5; }
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(480px 300px at 105% -4%, var(--glow1), transparent 70%),
-                radial-gradient(420px 320px at -12% 100%, var(--glow2), transparent 70%), var(--dots); }
+                radial-gradient(420px 320px at -12% 100%, var(--glow2), transparent 70%),
+                var(--art) no-repeat right -24px bottom 100px / 300px auto, var(--dots); }
   main { max-width: 440px; margin: 0 auto; padding: 40px 20px 120px; }
   h1 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 700;
        font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.07; margin: 0 0 12px; letter-spacing: -0.02em; }
@@ -37,13 +40,13 @@
     font: 500 .95rem Inter, sans-serif; color: var(--muted); cursor: pointer; }
   .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
   label { display: block; font-weight: 500; margin: 16px 0 6px; }
-  input, textarea { width: 100%; padding: 13px 14px; font: inherit; color: var(--ink); background: var(--card);
+  input, textarea, select { width: 100%; padding: 13px 14px; font: inherit; color: var(--ink); background: var(--card);
     border: 1px solid var(--line); border-radius: 12px; }
   textarea { resize: vertical; }
-  input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
   .primary { width: 100%; margin-top: 24px; padding: 14px; font: 500 1rem Inter, sans-serif;
     background: var(--grad); color: var(--brand-ink); border: 0; border-radius: 12px; cursor: pointer;
-    box-shadow: 0 6px 16px rgba(15,118,110,.25); }
+    box-shadow: 0 6px 16px rgba(29,78,216,.28); }
   .primary:disabled { opacity: .6; cursor: wait; }
   .link { background: none; border: 0; padding: 0; margin-top: 16px; color: var(--ink);
     font: inherit; text-decoration: underline; cursor: pointer; }
@@ -52,7 +55,11 @@
   .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .top .link { margin: 0; }
   h2 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 1.75rem; margin: 16px 0 4px; }
-  .grid { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin-top: 16px; }
+  .grid { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 16px; }
+  .grid input, .grid select, .grid > div { min-width: 0; }
+  select { min-height: 50px; }
+  #perCustom label { margin-top: 0; }
+  input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 50px; }
   .grid .full { grid-column: 1 / -1; }
   .grid .primary { margin-top: 8px; }
   .list { list-style: none; margin: 16px 0 0; padding: 0; }
@@ -71,6 +78,7 @@
   .trash { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0;
     border-radius: 12px; background: var(--tint); color: var(--warn); cursor: pointer; margin: -4px -4px 0 0; }
   .trash svg { width: 20px; height: 20px; }
+  #delClient { margin: 14px 0 0; }
   .acts { display: flex; flex-wrap: wrap; gap: 0 20px; }
   .acts .link { margin-top: 8px; }
   #cSvc { margin: 0 0 4px; }
@@ -84,7 +92,7 @@
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); }
   #bar .set { display: flex; width: 100%; max-width: 440px; }
   #bar button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; background: none;
-    border: 0; padding: 6px 0; font: 500 .75rem Inter, sans-serif; color: var(--muted); cursor: pointer; }
+    border: 0; padding: 6px 0; font: 500 .8rem Inter, sans-serif; color: var(--muted); cursor: pointer; }
   #bar button svg { width: 24px; height: 24px; }
   #bar button[aria-selected="true"] { color: var(--brand); }
   #wa { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
@@ -141,9 +149,21 @@
       </div>
       <!-- Resumo geral -->
       <div id="pSummary" hidden>
-        <div class="tabs">
-          <button id="perWeek" type="button" aria-selected="false">Semana</button>
-          <button id="perMonth" type="button" aria-selected="true">Mês</button>
+        <label for="perSel">Período</label>
+        <select id="perSel">
+          <option value="month">Escolher um mês</option>
+          <option value="week">Esta semana</option>
+          <option value="last3">Últimos 3 meses</option>
+          <option value="year">Ano inteiro</option>
+          <option value="custom">Escolher datas</option>
+        </select>
+        <div class="grid" id="perMY">
+          <select id="perM" aria-label="Mês"></select>
+          <select id="perY" aria-label="Ano"></select>
+        </div>
+        <div class="grid" id="perCustom" hidden>
+          <div><label for="perFrom">De</label><input id="perFrom" type="date"></div>
+          <div><label for="perTo">Até</label><input id="perTo" type="date"></div>
         </div>
         <p class="val" id="perLabel"></p>
         <div id="stats"></div>
@@ -162,7 +182,7 @@
     <!-- Pasta do cliente: cobranças -->
     <div id="clientView" hidden>
       <button class="link" id="back" type="button">Voltar para os clientes</button>
-      <h2 id="cTitle"></h2>
+      <div class="chead"><h2 id="cTitle"></h2><button class="trash" id="delClient" type="button" aria-label="Excluir cliente"></button></div>
       <p class="val" id="cSvc"></p>
       <p class="sub" id="cTotal"></p>
       <div class="tabs" role="tablist">
@@ -438,6 +458,19 @@ function renderClient() {
   }
 }
 $("back").onclick = () => { openId = null; $("clientView").hidden = true; $("listView").hidden = false; };
+$("delClient").innerHTML = ICON_TRASH;
+$("delClient").onclick = async () => {
+  const c = clients.find((x) => x.id === openId);
+  if (!c || !confirm("Excluir " + c.name + " e todas as cobranças dele?")) return;
+  const id = openId;
+  try {
+    await Promise.all(charges.filter((x) => x.clientId === id)
+      .map((x) => deleteDoc(doc(db, "users", uid, "charges", x.id))));
+    await deleteDoc(doc(db, "users", uid, "clients", id));
+    $("back").onclick();
+    say($("msg3"), "Cliente excluído.", "ok");
+  } catch (e) { say($("msg3"), "Não foi possível excluir. Tente de novo.", "err"); }
+};
 
 $("addClient").addEventListener("submit", async (ev) => {
   ev.preventDefault();
@@ -465,7 +498,10 @@ $("addCharge").addEventListener("submit", async (ev) => {
   } catch (e) { say($("msg3"), "Não foi possível salvar a cobrança. Tente de novo.", "err"); }
 });
 
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 let pix = "", period = "month", mainTab = "clients", waPhone = "";
+let selM = new Date().getMonth(), selY = new Date().getFullYear(), cFrom = "", cTo = "";
 
 function setMain(t) {
   mainTab = t; openId = null;
@@ -517,9 +553,17 @@ function renderAlerts() {
 
 function faixa() {
   const d = new Date(), iso = (x) => x.toLocaleDateString("sv-SE");
-  if (period === "month") {
-    return [iso(new Date(d.getFullYear(), d.getMonth(), 1)), iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)),
-      d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })];
+  if (period === "month") return [iso(new Date(selY, selM, 1)), iso(new Date(selY, selM + 1, 0)), cap(MESES[selM]) + " de " + selY];
+  if (period === "year") return [selY + "-01-01", selY + "-12-31", "Ano de " + selY];
+  if (period === "last3") {
+    const i = new Date(d.getFullYear(), d.getMonth() - 2, 1), f = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+    return [iso(i), iso(f), "Últimos 3 meses: " + MESES[i.getMonth()] + (i.getFullYear() !== f.getFullYear() ? " de " + i.getFullYear() : "") +
+      " a " + MESES[f.getMonth()] + " de " + f.getFullYear()];
+  }
+  if (period === "custom") {
+    if (!cFrom || !cTo) return ["", "", "Escolha a data de início e a data final."];
+    if (cFrom > cTo) return ["", "", "A data final vem antes da data de início."];
+    return [cFrom, cTo, "De " + dataBR(cFrom) + " até " + dataBR(cTo)];
   }
   const a = new Date(d); a.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   const b = new Date(a); b.setDate(a.getDate() + 6);
@@ -529,9 +573,10 @@ function faixa() {
 function renderSummary() {
   const [a, b, label] = faixa(), t = hoje();
   $("perLabel").textContent = label;
-  const got = charges.filter((x) => x.paid && (x.paidAt || x.due) >= a && (x.paidAt || x.due) <= b);
-  const soon = charges.filter((x) => !x.paid && x.due >= t && x.due >= a && x.due <= b);
-  const late = charges.filter((x) => !x.paid && x.due < t);
+  const dentro = (d) => d >= a && d <= b;
+  const got = charges.filter((x) => x.paid && dentro(x.paidAt || x.due));
+  const soon = charges.filter((x) => !x.paid && x.due >= t && dentro(x.due));
+  const late = charges.filter((x) => !x.paid && x.due < t && dentro(x.due));
   const box = $("stats");
   box.replaceChildren();
   for (const [l, v, cls] of [["Recebido", got, ""], ["A vencer", soon, ""], ["Em atraso", late, "late"]]) {
@@ -543,7 +588,7 @@ function renderSummary() {
   ul.replaceChildren();
   for (const c of clients) {
     const g = soma(got.filter((x) => x.clientId === c.id));
-    const f = soma(charges.filter((x) => !x.paid && x.clientId === c.id));
+    const f = soma(charges.filter((x) => !x.paid && x.clientId === c.id && dentro(x.due)));
     if (!g && !f) continue;
     const li = mk("li", null, "charge");
     li.append(mk("div", c.name, "nm"), mk("div", "Recebeu " + brl(g) + " no período. Falta receber " + brl(f) + ".", "val"));
@@ -553,12 +598,21 @@ function renderSummary() {
 }
 function setPeriod(p) {
   period = p;
-  $("perWeek").setAttribute("aria-selected", String(p === "week"));
-  $("perMonth").setAttribute("aria-selected", String(p === "month"));
+  $("perMY").hidden = !(p === "month" || p === "year");
+  $("perM").hidden = p === "year";
+  $("perY").classList.toggle("full", p === "year");
+  $("perCustom").hidden = p !== "custom";
   renderSummary();
 }
-$("perWeek").onclick = () => setPeriod("week");
-$("perMonth").onclick = () => setPeriod("month");
+MESES.forEach((m, i) => { const o = mk("option", cap(m)); o.value = i; $("perM").append(o); });
+for (let y = new Date().getFullYear() + 1; y >= new Date().getFullYear() - 4; y--) { const o = mk("option", String(y)); o.value = y; $("perY").append(o); }
+$("perM").value = String(selM); $("perY").value = String(selY);
+$("perSel").onchange = () => setPeriod($("perSel").value);
+$("perM").onchange = () => { selM = +$("perM").value; renderSummary(); };
+$("perY").onchange = () => { selY = +$("perY").value; renderSummary(); };
+$("perFrom").onchange = () => { cFrom = $("perFrom").value; renderSummary(); };
+$("perTo").onchange = () => { cTo = $("perTo").value; renderSummary(); };
+setPeriod("month");
 
 $("setForm").addEventListener("submit", async (ev) => {
   ev.preventDefault();
